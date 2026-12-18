@@ -75,7 +75,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** `dotnet build api` succeeds; Domain references nothing.
 - [x] **0.3 Database access.** Add EF Core + Npgsql, an empty `AppDbContext`, configuration from appsettings / user secrets / environment, and the initial migration.
   **Check:** the migration applies to the local database.
-- [ ] **0.4 Health endpoint and tests.** Add `GET /health` with a database check; an integration test using `WebApplicationFactory` + Testcontainers; a placeholder domain test.
+- [x] **0.4 Health endpoint and tests.** Add `GET /health` with a database check; an integration test using `WebApplicationFactory` + Testcontainers; a placeholder domain test.
   **Check:** `dotnet test api` passes; `curl localhost:<port>/health` returns ok.
 - [ ] **0.5 OpenAPI contract.** Generate the OpenAPI document at build time into `/contracts/openapi.json` and commit it.
   **Check:** building regenerates the file with no diff.

@@ -27,5 +27,12 @@ Prerequisites: Docker, .NET 10 SDK, Node.js (LTS).
 
    Elsewhere (CI, production) set the `ConnectionStrings__Default` environment variable instead.
 
-3. Run the API: _coming in slice 0.4._
+3. Run the API and check it:
+
+   ```sh
+   dotnet run --project api/src/Trueline.Api --launch-profile http
+   curl localhost:5110/health   # {"status":"ok","database":"ok"}
+   ```
+
+   Tests: `dotnet test api` (Docker must be running; the integration tests start their own Postgres).
 4. App: _coming in slice 0.6–0.7._

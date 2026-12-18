@@ -1,3 +1,4 @@
+using Trueline.Api.Health;
 using Trueline.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +12,10 @@ if (string.IsNullOrWhiteSpace(connectionString))
 }
 
 builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddHealth();
 
 var app = builder.Build();
+
+app.MapHealthEndpoints();
 
 app.Run();
