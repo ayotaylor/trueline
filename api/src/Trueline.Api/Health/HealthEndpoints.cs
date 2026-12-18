@@ -20,6 +20,7 @@ public static class HealthEndpoints
     {
         app.MapGet("/health", GetHealth)
             .WithName("GetHealth")
+            .WithTags("Health")
             .Produces<HealthResponse>(StatusCodes.Status503ServiceUnavailable);
 
         return app;
