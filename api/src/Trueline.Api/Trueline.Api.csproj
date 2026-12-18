@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Trueline.Infrastructure\Trueline.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

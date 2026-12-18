@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Trueline.Application\Trueline.Application.csproj" />
+  </ItemGroup>
+
+</Project>

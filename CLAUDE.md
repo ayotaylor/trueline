@@ -116,6 +116,7 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 - Keep diffs small and focused.
 - **Tests first for domain rules.** Every business rule above has a test named after it.
 - Read only the files the task needs; don't scan the whole repo.
-- Ask before: adding a package, changing the OpenAPI contract, writing a database migration, or touching anything in `/docs/decisions`.
+- Ask before: committing, adding a package, changing the OpenAPI contract, writing a database migration, or touching anything in `/docs/decisions`.
+- **Commits:** always ask before committing, even when the task is done and its check passes. Commit messages have no `Co-Authored-By` trailer.
 - Never commit secrets. Config comes from user secrets / environment variables.
 - When a decision is made that isn't covered here, propose an ADR in `/docs/decisions`.

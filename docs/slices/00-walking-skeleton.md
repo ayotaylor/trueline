@@ -71,7 +71,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
 
 - [x] **0.1 Repo basics.** Create the folder layout (`/api`, `/app`, `/contracts`, `/docs`, `/scripts`), `.gitignore`, `.editorconfig`, a short root `README.md`, and `docker-compose.yml` with Postgres.
   **Check:** `docker compose up -d` starts Postgres and you can connect to it.
-- [ ] **0.2 .NET solution.** Create `Trueline.sln` with the four projects and two test projects, references following the dependency rule, and `Directory.Build.props` (nullable, warnings as errors).
+- [x] **0.2 .NET solution.** Create `Trueline.sln` with the four projects and two test projects, references following the dependency rule, and `Directory.Build.props` (nullable, warnings as errors).
   **Check:** `dotnet build api` succeeds; Domain references nothing.
 - [ ] **0.3 Database access.** Add EF Core + Npgsql, an empty `AppDbContext`, configuration from appsettings / user secrets / environment, and the initial migration.
   **Check:** the migration applies to the local database.
