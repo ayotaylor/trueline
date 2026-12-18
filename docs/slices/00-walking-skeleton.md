@@ -81,7 +81,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** building regenerates the file with no diff.
 - [x] **0.6 Expo app.** Create the Expo app in `/ui` (TypeScript strict, Expo Router), the empty route groups, and Jest + React Native Testing Library.
   **Check:** `npx expo start` opens on web; `npm test` runs.
-- [ ] **0.7 API client and home screen.** Generate the typed client (`npm run gen:api`), add TanStack Query, read `EXPO_PUBLIC_API_URL`, and show the health status on the home screen, with a test.
+- [x] **0.7 API client and home screen.** Generate the typed client (`npm run gen:api`), add TanStack Query, read `EXPO_PUBLIC_API_URL`, and show the health status on the home screen, with a test.
   **Check:** the web app shows "API: ok / Database: ok"; the test passes.
 - [ ] **0.8 Phone check.** Run the app on a phone through Expo Go against the local API.
   **Check:** the phone shows the same health status.

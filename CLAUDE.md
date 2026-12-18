@@ -28,6 +28,7 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
   /components   shared UI components
   /features     feature folders matching backend modules (agreements, execution, payments, scheduling, drafting)
   /api          generated API client (do not edit by hand)
+  /lib          hand-written app infrastructure (API client setup)
 /contracts      OpenAPI spec, generated from the API at build time and committed; CI fails if it's out of date. The app's client is generated from it
 /docs
   /decisions    architecture decision records (ADRs)
@@ -42,7 +43,7 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 - App dev: `cd ui && npx expo start` (press `w` for web, or scan the QR code with a phone)
 - App tests: `cd ui && npm test`
 - Type check: `cd ui && npx tsc --noEmit`
-- Generate API client: TODO
+- Generate API client: `cd ui && npm run gen:api` (from `/contracts/openapi.json`)
 
 ## Architecture rules
 

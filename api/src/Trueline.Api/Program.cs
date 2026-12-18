@@ -1,4 +1,5 @@
 using System.Reflection;
+using Trueline.Api.Cors;
 using Trueline.Api.Health;
 using Trueline.Infrastructure;
 
@@ -24,6 +25,7 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddHealth();
+builder.Services.AddAppCors(builder.Configuration);
 builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document, _, _) =>
 {
     document.Info.Title = "Trueline API";
@@ -32,6 +34,8 @@ builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document,
 }));
 
 var app = builder.Build();
+
+app.UseCors();
 
 if (app.Environment.IsDevelopment())
 {

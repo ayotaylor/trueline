@@ -40,7 +40,9 @@ Prerequisites: Docker, .NET 10 SDK, Node.js (LTS).
    ```sh
    cd ui
    npm install
-   npx expo start   # press w for web, or scan the QR code with Expo Go
+   cp .env.example .env   # once; sets EXPO_PUBLIC_API_URL to the local API
+   npx expo start         # press w for web, or scan the QR code with Expo Go
    ```
 
-   Tests: `npm test`. Type check: `npx tsc --noEmit`.
+   With the API running, the home screen shows "API: ok / Database: ok".
+   Tests: `npm test`. Type check: `npx tsc --noEmit`. After the API contract changes, regenerate the typed client with `npm run gen:api`.
