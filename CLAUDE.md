@@ -1,4 +1,4 @@
-# CONTRACTors
+# Trueline
 
 Project management for contractors and their clients. A homeowner and a contractor agree on exactly what a job is, what it costs and when it happens, then run the job against that agreement until both say it's done and the money is released.
 
@@ -17,10 +17,10 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 ```
 /api            .NET solution
   /src
-    Contractors.Domain          entities, value objects, rules. No dependencies
-    Contractors.Application     use cases, ports (interfaces)
-    Contractors.Infrastructure  EF Core, Stripe, Claude API, email
-    Contractors.Api             endpoints, auth, background sweeper
+    Trueline.Domain             entities, value objects, rules. No dependencies
+    Trueline.Application        use cases, ports (interfaces)
+    Trueline.Infrastructure     EF Core, Stripe, Claude API, email
+    Trueline.Api                endpoints, auth, background sweeper
   /tests
   /prompts      versioned prompt files for the AI capabilities
 /app            Expo app (iOS, Android, web)
@@ -52,7 +52,7 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 4. **Event log.** Every state change appends a domain event. Notifications, the timeline and the audit trail read from it. One background sweeper handles all deadlines (review windows, reminders, schedule slips).
 5. **AI suggests, code decides.** The AI returns structured drafts only. Code validates the shape, calculates quantities, adds permit and inspection tasks for licensed work, and owns every rule about money, versions and sign-off. AI never sets prices.
 6. **AI is swappable, in two layers.**
-   - *Capabilities* (Application, `Contractors.Application/Drafting`): `IJobInterviewer` (follow-up questions), `IBriefDrafter` (draft brief), `IDraftReviewer` (commonly-missed check). Use cases depend only on these. Inputs and outputs are our own DTOs, never a provider's types.
+   - *Capabilities* (Application, `Trueline.Application/Drafting`): `IJobInterviewer` (follow-up questions), `IBriefDrafter` (draft brief), `IDraftReviewer` (commonly-missed check). Use cases depend only on these. Inputs and outputs are our own DTOs, never a provider's types.
    - *Providers* (Infrastructure): implementations built on `IChatClient`, selected by configuration (`Ai:Provider`, `Ai:Model`). Adding a provider means registering a new `IChatClient`; no use case changes.
    - Prompts live in versioned files under `/api/prompts`, not in code.
    - Every draft records provider, model and prompt version (draft provenance).

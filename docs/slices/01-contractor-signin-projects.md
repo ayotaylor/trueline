@@ -33,7 +33,7 @@ A contractor signs in with an emailed code, creates a project by typing the job 
 - Open a project to see its details; edit the details while it's a draft.
 - A contractor can only see and change their own projects.
 
-### Domain (`Contractors.Domain`)
+### Domain (`Trueline.Domain`)
 - `Contractor` (Id, Email, DisplayName, BusinessName?, CreatedAt)
 - `Project` (Id, ContractorId, Title, Address?, JobDetails, Status, CreatedAt, UpdatedAt)
 - `JobDetails` value object (Goal, Areas, Measurements, Preferences) — text for now; photos come in slice 10

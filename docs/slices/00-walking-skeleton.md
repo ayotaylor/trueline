@@ -12,7 +12,7 @@ Every layer exists and is connected: the Expo app (on web and on a phone) calls 
 - `CLAUDE.md` at the root (already written).
 
 ### Backend
-- .NET 10 solution `api/Contractors.sln` with projects: `Contractors.Domain`, `Contractors.Application`, `Contractors.Infrastructure`, `Contractors.Api`, plus `Contractors.Domain.Tests` and `Contractors.Api.Tests`.
+- .NET 10 solution `api/Trueline.sln` with projects: `Trueline.Domain`, `Trueline.Application`, `Trueline.Infrastructure`, `Trueline.Api`, plus `Trueline.Domain.Tests` and `Trueline.Api.Tests`.
 - Project references follow the dependency rule: Domain ← Application ← Infrastructure ← Api.
 - Nullable enabled and warnings as errors in a shared `Directory.Build.props`.
 - EF Core with Npgsql, an empty `AppDbContext` and an initial migration.
@@ -34,8 +34,8 @@ Every layer exists and is connected: the Expo app (on web and on a phone) calls 
 - Jest + React Native Testing Library set up, with one test for the home screen.
 
 ### Tests
-- `Contractors.Domain.Tests`: one placeholder test so the project runs in CI.
-- `Contractors.Api.Tests`: integration test for `/health` using `WebApplicationFactory` + Testcontainers Postgres.
+- `Trueline.Domain.Tests`: one placeholder test so the project runs in CI.
+- `Trueline.Api.Tests`: integration test for `/health` using `WebApplicationFactory` + Testcontainers Postgres.
 
 ### CI (GitHub Actions)
 - On every push and PR: `dotnet build`, `dotnet test`, contract up-to-date check, `npm ci`, `tsc --noEmit`, `npm test`, and `scripts/check-slice-specs.sh` (every slice spec has numbered tasks).
@@ -69,9 +69,9 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
 
 ## Tasks
 
-- [ ] **0.1 Repo basics.** Create the folder layout (`/api`, `/app`, `/contracts`, `/docs`, `/scripts`), `.gitignore`, `.editorconfig`, a short root `README.md`, and `docker-compose.yml` with Postgres.
+- [x] **0.1 Repo basics.** Create the folder layout (`/api`, `/app`, `/contracts`, `/docs`, `/scripts`), `.gitignore`, `.editorconfig`, a short root `README.md`, and `docker-compose.yml` with Postgres.
   **Check:** `docker compose up -d` starts Postgres and you can connect to it.
-- [ ] **0.2 .NET solution.** Create `Contractors.sln` with the four projects and two test projects, references following the dependency rule, and `Directory.Build.props` (nullable, warnings as errors).
+- [ ] **0.2 .NET solution.** Create `Trueline.sln` with the four projects and two test projects, references following the dependency rule, and `Directory.Build.props` (nullable, warnings as errors).
   **Check:** `dotnet build api` succeeds; Domain references nothing.
 - [ ] **0.3 Database access.** Add EF Core + Npgsql, an empty `AppDbContext`, configuration from appsettings / user secrets / environment, and the initial migration.
   **Check:** the migration applies to the local database.
