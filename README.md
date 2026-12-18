@@ -35,4 +35,12 @@ Prerequisites: Docker, .NET 10 SDK, Node.js (LTS).
    ```
 
    Tests: `dotnet test api` (Docker must be running; the integration tests start their own Postgres).
-4. App: _coming in slice 0.6–0.7._
+4. Run the app:
+
+   ```sh
+   cd ui
+   npm install
+   npx expo start   # press w for web, or scan the QR code with Expo Go
+   ```
+
+   Tests: `npm test`. Type check: `npx tsc --noEmit`.

@@ -23,7 +23,7 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
     Trueline.Api                endpoints, auth, background sweeper
   /tests
   /prompts      versioned prompt files for the AI capabilities
-/app            Expo app (iOS, Android, web)
+/ui             Expo app (iOS, Android, web)
   /app          Expo Router routes: (contractor)/, (client)/, (auth)/
   /components   shared UI components
   /features     feature folders matching backend modules (agreements, execution, payments, scheduling, drafting)
@@ -39,9 +39,9 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 <!-- Fill in once the repo skeleton exists -->
 - Build: `dotnet build api`
 - Test: `dotnet test api`
-- App dev: `cd app && npx expo start` (press `w` for web, or scan the QR code with a phone)
-- App tests: `cd app && npm test`
-- Type check: `cd app && npx tsc --noEmit`
+- App dev: `cd ui && npx expo start` (press `w` for web, or scan the QR code with a phone)
+- App tests: `cd ui && npm test`
+- Type check: `cd ui && npx tsc --noEmit`
 - Generate API client: TODO
 
 ## Architecture rules

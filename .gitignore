@@ -24,8 +24,8 @@ npm-debug.log*
 *.tsbuildinfo
 
 # Expo native folders (Expo Go only, no prebuild)
-app/ios/
-app/android/
+ui/ios/
+ui/android/
 
 # Secrets and local config
 .env

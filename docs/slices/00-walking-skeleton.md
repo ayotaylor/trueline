@@ -7,7 +7,7 @@ Every layer exists and is connected: the Expo app (on web and on a phone) calls 
 ## In scope
 
 ### Repo
-- Monorepo layout as in CLAUDE.md: `/api`, `/app`, `/contracts`, `/docs`.
+- Monorepo layout as in CLAUDE.md: `/api`, `/ui`, `/contracts`, `/docs`.
 - `.gitignore`, `.editorconfig`, root `README.md` (one paragraph + how to run locally).
 - `CLAUDE.md` at the root (already written).
 
@@ -23,10 +23,10 @@ Every layer exists and is connected: the Expo app (on web and on a phone) calls 
 ### API contract
 - ASP.NET Core's built-in OpenAPI generation produces the spec at build time; it's committed to `/contracts/openapi.json`.
 - CI fails if the committed spec is out of date.
-- The app's typed client is generated from it (`openapi-typescript` + `openapi-fetch`) into `/app/api`, via `npm run gen:api`.
+- The app's typed client is generated from it (`openapi-typescript` + `openapi-fetch`) into `/ui/api`, via `npm run gen:api`.
 
 ### App
-- Expo app in `/app` with TypeScript (strict) and Expo Router.
+- Expo app in `/ui` with TypeScript (strict) and Expo Router.
 - Route groups created but empty: `(auth)`, `(contractor)`, `(client)`.
 - One home screen that calls `/health` through the generated client with TanStack Query and shows "API: ok / Database: ok" or an error.
 - API base URL from config (`EXPO_PUBLIC_API_URL`).
@@ -69,7 +69,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
 
 ## Tasks
 
-- [x] **0.1 Repo basics.** Create the folder layout (`/api`, `/app`, `/contracts`, `/docs`, `/scripts`), `.gitignore`, `.editorconfig`, a short root `README.md`, and `docker-compose.yml` with Postgres.
+- [x] **0.1 Repo basics.** Create the folder layout (`/api`, `/ui`, `/contracts`, `/docs`, `/scripts`), `.gitignore`, `.editorconfig`, a short root `README.md`, and `docker-compose.yml` with Postgres.
   **Check:** `docker compose up -d` starts Postgres and you can connect to it.
 - [x] **0.2 .NET solution.** Create `Trueline.sln` with the four projects and two test projects, references following the dependency rule, and `Directory.Build.props` (nullable, warnings as errors).
   **Check:** `dotnet build api` succeeds; Domain references nothing.
@@ -79,7 +79,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** `dotnet test api` passes; `curl localhost:<port>/health` returns ok.
 - [x] **0.5 OpenAPI contract.** Generate the OpenAPI document at build time into `/contracts/openapi.json` and commit it.
   **Check:** building regenerates the file with no diff.
-- [ ] **0.6 Expo app.** Create the Expo app in `/app` (TypeScript strict, Expo Router), the empty route groups, and Jest + React Native Testing Library.
+- [x] **0.6 Expo app.** Create the Expo app in `/ui` (TypeScript strict, Expo Router), the empty route groups, and Jest + React Native Testing Library.
   **Check:** `npx expo start` opens on web; `npm test` runs.
 - [ ] **0.7 API client and home screen.** Generate the typed client (`npm run gen:api`), add TanStack Query, read `EXPO_PUBLIC_API_URL`, and show the health status on the home screen, with a test.
   **Check:** the web app shows "API: ok / Database: ok"; the test passes.
