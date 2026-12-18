@@ -14,5 +14,18 @@ Prerequisites: Docker, .NET 10 SDK, Node.js (LTS).
 
    Defaults (local only): database, user and password `trueline` on `localhost:5433` (5433 avoids clashing with a locally installed Postgres). Override with `POSTGRES_*` environment variables.
 
-2. API: _coming in slice 0.3–0.4._
-3. App: _coming in slice 0.6–0.7._
+2. Set up the API (once). The connection string lives in user secrets, never in the repo:
+
+   ```sh
+   cd api
+   dotnet tool restore
+   dotnet user-secrets set "ConnectionStrings:Default" \
+     "Host=localhost;Port=5433;Database=trueline;Username=trueline;Password=trueline" \
+     --project src/Trueline.Api
+   dotnet ef database update -p src/Trueline.Infrastructure -s src/Trueline.Api -- --environment Development
+   ```
+
+   Elsewhere (CI, production) set the `ConnectionStrings__Default` environment variable instead.
+
+3. Run the API: _coming in slice 0.4._
+4. App: _coming in slice 0.6–0.7._
