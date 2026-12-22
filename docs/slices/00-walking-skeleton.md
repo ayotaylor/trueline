@@ -56,12 +56,12 @@ Every layer exists and is connected: the Expo app (on web and on a phone) calls 
 
 ## Done when
 
-- [ ] `docker compose up -d` then `dotnet run` starts the API locally; `/health` returns ok.
-- [ ] `npx expo start` shows "API: ok / Database: ok" in a web browser and on a phone through Expo Go.
-- [ ] CI is green, and fails if a test fails, a type check fails, or the committed OpenAPI spec is out of date.
-- [ ] The live web link shows the same health status from the deployed API and database.
-- [ ] Hooks format code after Claude edits it.
-- [ ] The three ADRs are written.
+- [x] `docker compose up -d` then `dotnet run` starts the API locally; `/health` returns ok.
+- [x] `npx expo start` shows "API: ok / Database: ok" in a web browser and on a phone through Expo Go.
+- [x] CI is green, and fails if a test fails, a type check fails, or the committed OpenAPI spec is out of date.
+- [x] The live web link shows the same health status from the deployed API and database.
+- [x] Hooks format code after Claude edits it.
+- [x] The three ADRs are written.
 
 ## Out of scope
 
@@ -95,7 +95,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** the live web link shows "API: ok / Database: ok".
 - [x] **0.13 Decision records.** Write `0001-record-architecture-decisions.md` and `0002-stack.md`.
   **Check:** both files exist and match CLAUDE.md.
-- [ ] **0.14 Verify and deploy.** Go through every "Done when" item.
+- [x] **0.14 Verify and deploy.** Go through every "Done when" item.
   **Check:** all boxes in "Done when" are ticked.
 
 ## Notes for Claude

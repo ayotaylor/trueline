@@ -1,7 +1,7 @@
 # 2. Stack and architecture
 
 - **Status:** Accepted
-- **Date:** 2026-12-22
+- **Date:** 2026-12-21
 
 ## Context
 

@@ -1,7 +1,7 @@
 # 1. Record architecture decisions
 
 - **Status:** Accepted
-- **Date:** 2026-12-22
+- **Date:** 2026-12-21
 
 ## Context
 
