@@ -71,7 +71,7 @@ jobs:
 
       # Builds the image on Fly, runs the migration bundle (release_command), then starts the new version.
       - name: Deploy API to Fly.io
-        run: flyctl deploy api --remote-only
+        run: flyctl deploy api --remote-only --ha=false
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 

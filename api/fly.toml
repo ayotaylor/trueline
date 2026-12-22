@@ -13,7 +13,7 @@ primary_region = "iad"
 
 [env]
   ASPNETCORE_ENVIRONMENT = "Production"
-  Cors__AllowedOrigins__0 = "https://trueline.pages.dev"
+  Cors__AllowedOrigins__0 = "https://trueline-6c4.pages.dev"
 
 [http_service]
   internal_port = 8080
