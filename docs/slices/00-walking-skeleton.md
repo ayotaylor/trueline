@@ -85,7 +85,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** the web app shows "API: ok / Database: ok"; the test passes.
 - [x] **0.8 Phone check.** Run the app on a phone through Expo Go against the local API.
   **Check:** the phone shows the same health status.
-- [ ] **0.9 Claude Code hooks.** Add `.claude/settings.json` hooks to format changed C# and TS files after edits and block edits to secret files.
+- [x] **0.9 Claude Code hooks.** Add `.claude/settings.json` hooks to format changed C# and TS files after edits and block edits to secret files.
   **Check:** an edit by Claude gets formatted automatically; an edit to `.env` is blocked.
 - [ ] **0.10 CI.** Add the GitHub Actions workflow: build, tests, contract up-to-date check, type check, app tests, and `scripts/check-slice-specs.sh`.
   **Check:** CI is green; it goes red when a test fails or the contract is stale.

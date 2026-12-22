@@ -18,9 +18,7 @@ export default function Home() {
           <Text>{health.error.message}</Text>
         </>
       ) : (
-        <Text>
-          API: ok / Database: {health.data.database}
-        </Text>
+        <Text>API: ok / Database: {health.data.database}</Text>
       )}
     </View>
   );

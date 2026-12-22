@@ -120,4 +120,5 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 - Ask before: committing, adding a package, changing the OpenAPI contract, writing a database migration, or touching anything in `/docs/decisions`.
 - **Commits:** always ask before committing, even when the task is done and its check passes. Commit messages have no `Co-Authored-By` trailer.
 - Never commit secrets. Config comes from user secrets / environment variables.
+- Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`) format C# and TS files after every edit and refuse edits to `.env*` files (except `.env.example`) and to secrets in `appsettings*.json`.
 - When a decision is made that isn't covered here, propose an ADR in `/docs/decisions`.

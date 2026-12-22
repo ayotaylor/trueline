@@ -50,9 +50,7 @@ describe('Home screen', () => {
   });
 
   it('shows the database as unavailable when the API returns 503', async () => {
-    fetchMock.mockResolvedValue(
-      jsonResponse(503, { status: 'degraded', database: 'unavailable' }),
-    );
+    fetchMock.mockResolvedValue(jsonResponse(503, { status: 'degraded', database: 'unavailable' }));
 
     await renderHome();
 
