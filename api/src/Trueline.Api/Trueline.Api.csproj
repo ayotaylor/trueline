@@ -4,9 +4,10 @@
     <UserSecretsId>dfacf047-6368-46a8-97b7-1511cea3d0b0</UserSecretsId>
   </PropertyGroup>
 
-  <!-- The OpenAPI document is generated on build into /contracts and committed. -->
+  <!-- The OpenAPI document is generated on build into /contracts and committed.
+       Set OpenApiGenerateDocuments=false (e.g. as an environment variable) to skip it, as the Docker build does. -->
   <PropertyGroup>
-    <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+    <OpenApiGenerateDocuments Condition="'$(OpenApiGenerateDocuments)' == ''">true</OpenApiGenerateDocuments>
     <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../../contracts</OpenApiDocumentsDirectory>
     <OpenApiGenerateDocumentsOptions>--file-name openapi</OpenApiGenerateDocumentsOptions>
   </PropertyGroup>

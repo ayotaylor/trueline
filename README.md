@@ -56,3 +56,15 @@ Prerequisites: Docker, .NET 10 SDK, Node.js (LTS).
    ```
 
    Scan the QR code. Allow incoming connections if the firewall asks. If the phone can't open `http://<that address>:5110/health` in its browser, it isn't reaching your computer: check that both are on the same network and that the address hasn't changed.
+
+## Deployment
+
+Every push to `main` that passes CI deploys automatically (see [ADR 0003](docs/decisions/0003-hosting.md)):
+
+- **API** → Fly.io app `trueline-api` (<https://trueline-api.fly.dev>), built from [api/Dockerfile](api/Dockerfile) with [api/fly.toml](api/fly.toml). Before each new version starts, Fly runs the EF Core migration bundle (`/app/efbundle`) against the database.
+- **Database** → Neon Postgres (AWS us-east-1). Its connection string is the Fly secret `ConnectionStrings__Default`.
+- **Web app** → Cloudflare Pages project `trueline` (<https://trueline.pages.dev>), built with `npx expo export --platform web` and `EXPO_PUBLIC_API_URL=https://trueline-api.fly.dev`.
+
+GitHub secrets used by CI: `FLY_API_TOKEN`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+
+To deploy the API by hand: `flyctl deploy api --remote-only` from the repo root.
