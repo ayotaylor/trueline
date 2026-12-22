@@ -89,7 +89,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** an edit by Claude gets formatted automatically; an edit to `.env` is blocked.
 - [x] **0.10 CI.** Add the GitHub Actions workflow: build, tests, contract up-to-date check, type check, app tests, and `scripts/check-slice-specs.sh`.
   **Check:** CI is green; it goes red when a test fails or the contract is stale.
-- [ ] **0.11 Choose hosting.** Compare current prices for the candidate hosts and write `docs/decisions/0003-hosting.md`. Stop and hand over any step that needs an account or payment details.
+- [x] **0.11 Choose hosting.** Compare current prices for the candidate hosts and write `docs/decisions/0003-hosting.md`. Stop and hand over any step that needs an account or payment details.
   **Check:** the ADR names the chosen hosts and estimated monthly cost.
 - [ ] **0.12 Deploy.** Deploy the API container, managed Postgres and the Expo web build; deploy from CI on pushes to `main`.
   **Check:** the live web link shows "API: ok / Database: ok".
