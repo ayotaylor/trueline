@@ -34,7 +34,7 @@ Prerequisites: Docker, .NET 10 SDK, Node.js (LTS).
    curl localhost:5110/health   # {"status":"ok","database":"ok"}
    ```
 
-   Tests: `dotnet test api` (Docker must be running; the integration tests start their own Postgres).
+   Tests: `dotnet test --solution api` (Docker must be running; the integration tests start their own Postgres).
 4. Run the app:
 
    ```sh

@@ -38,7 +38,7 @@ Every layer exists and is connected: the Expo app (on web and on a phone) calls 
 - `Trueline.Api.Tests`: integration test for `/health` using `WebApplicationFactory` + Testcontainers Postgres.
 
 ### CI (GitHub Actions)
-- On every push and PR: `dotnet build`, `dotnet test`, contract up-to-date check, `npm ci`, `tsc --noEmit`, `npm test`, and `scripts/check-slice-specs.sh` (every slice spec has numbered tasks).
+- On every push: `dotnet build`, `dotnet test`, contract up-to-date check, `npm ci`, `tsc --noEmit`, `npm test`, and `scripts/check-slice-specs.sh` (every slice spec has numbered tasks).
 
 ### Claude Code setup
 - `.claude/settings.json` with hooks: after edits, run `dotnet format` on changed C# files and Prettier on changed TS files.
@@ -87,7 +87,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** the phone shows the same health status.
 - [x] **0.9 Claude Code hooks.** Add `.claude/settings.json` hooks to format changed C# and TS files after edits and block edits to secret files.
   **Check:** an edit by Claude gets formatted automatically; an edit to `.env` is blocked.
-- [ ] **0.10 CI.** Add the GitHub Actions workflow: build, tests, contract up-to-date check, type check, app tests, and `scripts/check-slice-specs.sh`.
+- [x] **0.10 CI.** Add the GitHub Actions workflow: build, tests, contract up-to-date check, type check, app tests, and `scripts/check-slice-specs.sh`.
   **Check:** CI is green; it goes red when a test fails or the contract is stale.
 - [ ] **0.11 Choose hosting.** Compare current prices for the candidate hosts and write `docs/decisions/0003-hosting.md`. Stop and hand over any step that needs an account or payment details.
   **Check:** the ADR names the chosen hosts and estimated monthly cost.

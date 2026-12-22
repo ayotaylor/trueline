@@ -39,7 +39,7 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 
 <!-- Fill in once the repo skeleton exists -->
 - Build: `dotnet build api`
-- Test: `dotnet test api`
+- Test: `dotnet test --solution api`
 - App dev: `cd ui && npx expo start` (press `w` for web, or scan the QR code with a phone)
 - App tests: `cd ui && npm test`
 - Type check: `cd ui && npx tsc --noEmit`

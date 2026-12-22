@@ -1,0 +1,59 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ui/.nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Slice specs have numbered tasks
+        run: scripts/check-slice-specs.sh
+
+      # API
+      - name: Build API (regenerates contracts/openapi.json)
+        run: dotnet build api
+
+      - name: OpenAPI contract is up to date
+        run: git diff --exit-code -- contracts/
+
+      - name: C# formatting
+        run: dotnet format api/Trueline.sln --verify-no-changes
+
+      - name: API tests (Testcontainers Postgres)
+        run: dotnet test --solution api
+
+      # App
+      - name: Install app dependencies
+        working-directory: ui
+        run: npm ci
+
+      - name: Generated API client is up to date
+        working-directory: ui
+        run: npm run gen:api && git diff --exit-code -- api/
+
+      - name: TypeScript formatting
+        working-directory: ui
+        run: npx prettier --check "**/*.{ts,tsx}"
+
+      - name: Type check
+        working-directory: ui
+        run: npx tsc --noEmit
+
+      - name: App tests
+        working-directory: ui
+        run: npm test
