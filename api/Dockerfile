@@ -29,4 +29,5 @@ WORKDIR /app
 COPY --from=build /out .
 USER $APP_UID
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "Trueline.Api.dll"]
+# CMD, not ENTRYPOINT: Fly runs the release command (/app/efbundle) in place of CMD.
+CMD ["dotnet", "Trueline.Api.dll"]
