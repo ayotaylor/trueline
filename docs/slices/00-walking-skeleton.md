@@ -83,7 +83,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** `npx expo start` opens on web; `npm test` runs.
 - [x] **0.7 API client and home screen.** Generate the typed client (`npm run gen:api`), add TanStack Query, read `EXPO_PUBLIC_API_URL`, and show the health status on the home screen, with a test.
   **Check:** the web app shows "API: ok / Database: ok"; the test passes.
-- [ ] **0.8 Phone check.** Run the app on a phone through Expo Go against the local API.
+- [x] **0.8 Phone check.** Run the app on a phone through Expo Go against the local API.
   **Check:** the phone shows the same health status.
 - [ ] **0.9 Claude Code hooks.** Add `.claude/settings.json` hooks to format changed C# and TS files after edits and block edits to secret files.
   **Check:** an edit by Claude gets formatted automatically; an edit to `.env` is blocked.

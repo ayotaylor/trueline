@@ -46,3 +46,13 @@ Prerequisites: Docker, .NET 10 SDK, Node.js (LTS).
 
    With the API running, the home screen shows "API: ok / Database: ok".
    Tests: `npm test`. Type check: `npx tsc --noEmit`. After the API contract changes, regenerate the typed client with `npm run gen:api`.
+
+5. On a phone (Expo Go, same Wi-Fi as your computer). `localhost` on the phone is the phone itself, so the API must listen on your network and the app must use your computer's address:
+
+   ```sh
+   dotnet run --project api/src/Trueline.Api --launch-profile http --urls http://0.0.0.0:5110
+   ipconfig getifaddr en0   # your computer's address on macOS, e.g. 192.168.1.103
+   cd ui && EXPO_PUBLIC_API_URL=http://<that address>:5110 npx expo start
+   ```
+
+   Scan the QR code. Allow incoming connections if the firewall asks. If the phone can't open `http://<that address>:5110/health` in its browser, it isn't reaching your computer: check that both are on the same network and that the address hasn't changed.
