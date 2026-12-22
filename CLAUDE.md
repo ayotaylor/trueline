@@ -113,12 +113,14 @@ Portfolio project: private repo, polished code, low-cost live demo. Optimize for
 
 - **Plan before coding** for anything beyond a small fix; wait for approval.
 - **Slices are built from numbered tasks.** Every slice spec in `docs/slices/` has a `## Tasks` section of numbered tasks (`N.1`, `N.2`, …) following `docs/slices/_template.md`. Use the `/plan-slice` skill to write them. Never start building a slice whose spec has no task list.
+- **The build loop** (plan, build one task at a time, finish) is in [docs/slices/README.md](docs/slices/README.md#the-loop).
 - **One task at a time, in order.** Tick the task's box in the spec when it's done and commit as `slice N.M: description`. A new session continues from the first unticked task. If the plan changes, update the task list first; never renumber started tasks.
 - Keep diffs small and focused.
 - **Tests first for domain rules.** Every business rule above has a test named after it.
 - Read only the files the task needs; don't scan the whole repo.
-- Ask before: committing, adding a package, changing the OpenAPI contract, writing a database migration, or touching anything in `/docs/decisions`.
+- Ask before: committing, pushing, adding a package, changing the OpenAPI contract, writing a database migration, or touching anything in `/docs/decisions`.
 - **Commits:** always ask before committing, even when the task is done and its check passes. Commit messages have no `Co-Authored-By` trailer.
+- **Pushes:** always ask before pushing. After a push, check the CI run with `gh` and fix a red run before moving on.
 - Never commit secrets. Config comes from user secrets / environment variables.
 - Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`) format C# and TS files after every edit and refuse edits to `.env*` files (except `.env.example`) and to secrets in `appsettings*.json`.
 - When a decision is made that isn't covered here, propose an ADR in `/docs/decisions`.

@@ -2,7 +2,36 @@
 
 Each slice is a thin, end-to-end piece of the app (domain → API → screen → tests) that leaves the app working and deployable. Build them in order: each one depends only on slices before it.
 
-**Per slice:** write a short spec in this folder (`NN-name.md`: goal, done when, out of scope) → plan in plan mode → build → commit → `/clear`. Expect 1–3 sessions per slice on Pro.
+Expect 1–3 sessions per slice on Pro.
+
+## The loop
+
+### Plan the slice
+
+1. Run `claude` in the repo folder.
+2. Run `/plan-slice N` (normal mode; plan mode isn't needed here). Claude writes `docs/slices/NN-name.md` from [the template](_template.md): goal, scope, done-when list, out of scope, and numbered tasks.
+3. Review the tasks and ask for changes until they're right. Every task that needs you (an account, a secret, a phone check) must say so in its text, e.g. "(you: create the account)".
+4. Claude asks, then commits the spec as `slice N: spec and tasks`, and pushes once you approve.
+
+### Build, one task at a time
+
+5. Say: *"Continue slice N from the first unticked task. Check `git status` first for unfinished work."* For real code, switch to plan mode first (Shift+Tab); tiny tasks (a tick, a doc fix, a one-line change) don't need it.
+6. Review Claude's plan for the task and approve it.
+7. Claude builds it and runs the task's **Check:**.
+8. Once the check passes:
+   - If the task taught something later tasks need (a command, a workaround, a surprise), Claude writes it down in `CLAUDE.md`, the slice spec or an ADR.
+   - Claude ticks the task's box and asks to commit as `slice N.M: description`.
+   - Claude asks to push, then checks the CI run with `gh`. Fix a red run before moving on.
+9. Run `/clear`.
+10. Repeat steps 5–9 until every task is ticked.
+
+### Finish the slice
+
+11. The last task, *Verify and deploy*, goes through every done-when item. Deploys happen through CI on each push to `main`, so this means checking the live link, not deploying by hand.
+12. At the checkpoints (after slices 6 and 9), review `CLAUDE.md` as a whole, beyond the lessons already added in step 8.
+13. Start the next slice at step 2.
+
+**If you hit your Pro limit:** stop. In the next window, start again at step 5. The ticked boxes show which task is next, and `git status` shows any half-finished work.
 
 **Tests first** for slices 2–6, 11 and 14, where the business rules live.
 
