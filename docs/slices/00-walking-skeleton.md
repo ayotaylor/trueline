@@ -93,7 +93,7 @@ Authentication, any domain entities, styling beyond defaults, app store builds, 
   **Check:** the ADR names the chosen hosts and estimated monthly cost.
 - [x] **0.12 Deploy.** Deploy the API container, managed Postgres and the Expo web build; deploy from CI on pushes to `main`.
   **Check:** the live web link shows "API: ok / Database: ok".
-- [ ] **0.13 Decision records.** Write `0001-record-architecture-decisions.md` and `0002-stack.md`.
+- [x] **0.13 Decision records.** Write `0001-record-architecture-decisions.md` and `0002-stack.md`.
   **Check:** both files exist and match CLAUDE.md.
 - [ ] **0.14 Verify and deploy.** Go through every "Done when" item.
   **Check:** all boxes in "Done when" are ticked.
